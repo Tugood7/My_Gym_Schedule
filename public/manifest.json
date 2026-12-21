@@ -1,0 +1,20 @@
+{
+  "name": "Jadwal Gym & Lari 12 Minggu",
+  "short_name": "Gym & ACL",
+  "description": "Pelacak interaktif jadwal gym, interval VO2max, dan penguatan lutut kiri (ACL) 12 minggu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
