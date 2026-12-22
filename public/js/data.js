@@ -3,8 +3,8 @@
 
 export const PROGRAM_META = {
   title: 'Jadwal Gym & Lari 12 Minggu',
-  shortTitle: 'Gym & ACL Tracker',
-  subtitle: 'Program VO2max, Kebugaran Menyeluruh & Stabilitas Lutut Kiri (Jan–Mar 2027)',
+  shortTitle: 'My Gym Schedule',
+  subtitle: 'Program 12 Minggu: VO2max, Kekuatan & Kebugaran Menyeluruh (Jan–Mar 2027)',
   baselineDate: '2027-01-03',
   startDate: '2027-01-04',
   endDate: '2027-03-28',
@@ -16,7 +16,7 @@ export const USER_PROFILE = [
   { label: 'Tinggi / Berat Awal', value: '170 cm / 85 kg' },
   { label: 'IMT Awal', value: '29,4 kg/m² (Obesitas I Kemenkes RI; target pinggang < 90 cm)' },
   { label: 'Rekor 5 km Awal (PR)', value: '36 menit 10 detik (pace ±7:14 /km)' },
-  { label: 'Riwayat Medis Penting', value: 'Cedera ACL lutut kiri (non-operasi); lari garis lurus aman tanpa nyeri/goyang' },
+  { label: 'Catatan Sendi', value: 'Riwayat cedera lutut kiri (non-operasi); fokus lari garis lurus & penguatan kaki bertahap' },
   { label: 'Jadwal & Fasilitas', value: 'Rutin 11.00–14.00 WIB di gym/treadmill; road pagi 06.00–07.30 WIB (Sabtu/Minggu)' },
   { label: 'Kondisi Nutrisi', value: 'Tanpa anggaran diet khusus; 4 kebiasaan makan & pemulihan gratis' },
   { label: 'Target Akhir Maret 2027', value: '5K 29:00–31:00 mnt, VO2max +8–15%, pinggang mengecil, keseimbangan lutut kiri ≥ 60 dtk' },
@@ -56,7 +56,7 @@ export const HR_ZONES = [
 ];
 
 export const DAY_META = [
-  { day: 1, short: 'Sen', name: 'Senin', shortLabel: 'Kaki', focus: 'Penguat Lutut' },
+  { day: 1, short: 'Sen', name: 'Senin', shortLabel: 'Kaki', focus: 'Latihan Kaki' },
   { day: 2, short: 'Sel', name: 'Selasa', shortLabel: 'Z2', focus: 'Kardio Santai' },
   { day: 3, short: 'Rab', name: 'Rabu', shortLabel: 'VO2', focus: 'Interval' },
   { day: 4, short: 'Kam', name: 'Kamis', shortLabel: 'Atas', focus: 'Tubuh Atas' },
@@ -495,12 +495,12 @@ export function getDayWorkout(weekNum, dayOfWeek) {
     return {
       day: 1,
       week: w.week,
-      title: 'Latihan Kaki & Penguat Lutut Kiri',
-      shortTitle: 'Kaki & Lutut',
+      title: 'Latihan Kaki & Kekuatan Tubuh Bawah',
+      shortTitle: 'Kaki',
       location: 'Gym',
       duration: '50–55 Menit',
       zone: null,
-      goal: 'Menguatkan otot paha belakang (hamstring) dan paha depan agar secara mekanis menggantikan sebagian peran stabilisasi ACL dan melindungi meniskus.',
+      goal: 'Menguatkan otot paha belakang (hamstring), bokong, dan paha depan untuk stabilitas sendi dan performa lari.',
       banner: w.isDeload
         ? { type: 'amber', text: `Minggu ${w.phase}: Kurangi semua gerakan menjadi 2 set saja dengan beban tetap agar sendi pulih penuh.` }
         : w.isTaper
@@ -565,7 +565,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
                 'Dorong pinggul perlahan ke belakang sambil menurunkan dumbbell menempel dekat paha hingga hamstring terasa meregang kuat.',
                 'Dorong pinggul kembali ke depan sambil mengencangkan bokong.',
               ],
-              aclNote: 'Sangat aman dan esensial untuk ACL karena memperkuat hamstring penahan tulang kering.',
+              aclNote: 'Sangat baik untuk memperkuat hamstring dan menjaga stabilitas lutut.',
               trackWeight: true,
               weightKey: 'mon_rdl',
             },
@@ -596,7 +596,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
               videoKey: 'goblet_squat',
               youtubeQuery: 'goblet squat proper form knee friendly tutorial',
               youtubeShortsQuery: 'goblet squat proper form shorts',
-              name: 'Goblet Squat Dangkal (0–60°) / Leg Press',
+              name: 'Goblet Squat (0–60°) / Leg Press',
               dosage: `${coreSets} set × ${repLabel} | Istirahat 60–90 dtk`,
               sets: coreSets,
               restSeconds: 75,
@@ -638,8 +638,8 @@ export function getDayWorkout(weekNum, dayOfWeek) {
             {
               id: 'mon_balance',
               videoKey: 'single_leg_balance',
-              youtubeQuery: 'single leg balance exercise ACL knee stability',
-              youtubeShortsQuery: 'single leg balance ACL exercise shorts',
+              youtubeQuery: 'single leg balance exercise knee stability',
+              youtubeShortsQuery: 'single leg balance exercise shorts',
               name: 'Single-Leg Balance (Berdiri Satu Kaki)',
               dosage: `${coreSets} set × 30–45 dtk/kaki | Istirahat 30 dtk`,
               sets: coreSets,
@@ -1463,7 +1463,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
           {
             id: 'sun_morning',
             videoKey: 'single_leg_balance',
-            youtubeQuery: 'single leg balance test ACL knee stability',
+            youtubeQuery: 'single leg balance test knee stability',
             youtubeShortsQuery: 'single leg balance test shorts',
             name: '4 Cek Wajib Minggu Pagi',
             dosage: 'Berat · Pinggang · Nadi Bangun · 1 Kaki Kiri',
@@ -1471,7 +1471,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
             setLabelPrefix: 'Cek',
             restSeconds: 0,
             svgId: 'single-leg-balance',
-            muscles: ['Monitoring Progres', 'Stabilitas ACL'],
+            muscles: ['Monitoring Progres', 'Keseimbangan'],
             summary: 'Timbang badan, ukur pinggang sejajar pusar, catat Resting HR, dan tes 1 kaki kiri (target 60 dtk).',
             howTo: [
               '1. Berat Badan: timbang segera setelah bangun & buang air kecil.',

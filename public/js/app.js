@@ -285,7 +285,6 @@ function renderTodayTab() {
   const comp = getDayCompletion(week, day);
   const pct = comp.total ? Math.round((comp.done / comp.total) * 100) : 0;
   const knee = getKneeStatus(week);
-  const kneeLabel = { H: 'Lutut: Hijau', K: 'Lutut: Kuning', M: 'Lutut: Merah' }[knee];
   const dayInfo = DAY_META.find((d) => d.day === day);
   const chosenOpt = state.selectedOption[getDayKey(week, day)] || 'A';
 
@@ -442,10 +441,6 @@ function renderTodayTab() {
           <div class="hero-kicker">${esc(dayInfo.name)} · ${esc(workout.location)} · ${esc(workout.duration)}</div>
           <h1 class="hero-title">${esc(workout.title)}</h1>
         </div>
-        <button type="button" class="knee-btn is-${knee}" id="kneeToggleBtn" title="Klik untuk ganti status keamanan lutut kiri">
-          <span class="knee-dot"></span>
-          <span>${kneeLabel}</span>
-        </button>
       </div>
       <p class="hero-goal">${esc(workout.goal)}</p>
       <div class="hero-chips">
@@ -606,7 +601,7 @@ function openExerciseModal(item) {
       </ol>
     </div>
 
-    ${item.aclNote ? `<div class="banner banner-emerald"><strong>Keamanan Lutut (ACL):</strong> ${esc(item.aclNote)}</div>` : ''}
+    ${item.aclNote ? `<div class="banner banner-emerald"><strong>Tips Form:</strong> ${esc(item.aclNote)}</div>` : ''}
 
     ${item.trackWeight ? `
       <div class="modal-section">
@@ -1046,7 +1041,7 @@ function stopBalanceStopwatch() {
   }
 }
 
-// ---------------- Tab 4: Panduan & ACL ----------------
+// ---------------- Tab 4: Panduan & Pengaturan ----------------
 function renderGuideTab() {
   if (!state.nutritionChecks[todayKey]) state.nutritionChecks[todayKey] = {};
   const todayNut = state.nutritionChecks[todayKey];
@@ -1054,24 +1049,10 @@ function renderGuideTab() {
   mainEl.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Panduan, ACL &amp; Pengaturan</h1>
+        <h1 class="page-title">Panduan &amp; Pengaturan</h1>
         <p class="page-sub">${esc(PROGRAM_META.subtitle)}</p>
       </div>
       <a class="btn btn-ghost" href="${PROGRAM_META.docUrl}" target="_blank" rel="noopener">Buka Google Doc ↗</a>
-    </div>
-
-    <div class="panel">
-      <h3 class="panel-title">Aturan Lampu Lalu Lintas Lutut Kiri (ACL)</h3>
-      <p class="panel-sub">Patuhi aturan ini setiap kali latihan untuk melindungi meniskus dan lutut kiri.</p>
-      ${ACL_TRAFFIC_LIGHT.map((a) => `
-        <div class="zone-card ${a.color === 'emerald' ? '' : a.color}">
-          <h4>${esc(a.title)}</h4>
-          <p><strong>Gejala:</strong> ${esc(a.symptoms)}<br><strong>Tindakan:</strong> ${esc(a.action)}</p>
-        </div>`).join('')}
-      <h4 style="margin:14px 0 4px;font-size:0.86rem">4 Gerakan yang Wajib Dihindari</h4>
-      <ul class="avoid-list">
-        ${AVOIDED_MOVEMENTS.map((m) => `<li>${esc(m)}</li>`).join('')}
-      </ul>
     </div>
 
     <div class="panel">
@@ -1112,6 +1093,21 @@ function renderGuideTab() {
       </div>
     </div>
 
+    <details class="info-collapse" style="margin-bottom:16px">
+      <summary><span>Catatan Keamanan Lutut &amp; Gerakan yang Dihindari</span><span>Lihat ▾</span></summary>
+      <div style="margin-top:12px">
+        ${ACL_TRAFFIC_LIGHT.map((a) => `
+          <div class="zone-card ${a.color === 'emerald' ? '' : a.color}">
+            <h4>${esc(a.title)}</h4>
+            <p><strong>Gejala:</strong> ${esc(a.symptoms)}<br><strong>Tindakan:</strong> ${esc(a.action)}</p>
+          </div>`).join('')}
+        <h4 style="margin:14px 0 4px;font-size:0.86rem">4 Gerakan yang Sebaiknya Dihindari</h4>
+        <ul class="avoid-list">
+          ${AVOIDED_MOVEMENTS.map((m) => `<li>${esc(m)}</li>`).join('')}
+        </ul>
+      </div>
+    </details>
+
     <div class="panel">
       <h3 class="panel-title">Pengaturan &amp; Backup Data</h3>
       <p class="panel-sub">Status sinkronisasi: <strong>${ui.syncMode === 'synced' ? 'Tersambung ke Server Pribadi (data/progress.json)' : 'Mode Browser Lokal (localStorage)'}</strong>.</p>
@@ -1147,7 +1143,7 @@ function renderGuideTab() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `gym-acl-backup-${todayKey}.json`;
+    a.download = `my-gym-backup-${todayKey}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     showToast('Backup JSON diunduh');

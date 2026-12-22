@@ -1,13 +1,12 @@
 services:
   gym-tracker:
     build: .
-    container_name: gym-acl-tracker
+    container_name: gym-schedule-tracker
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3005:3000"
     volumes:
       - ./data:/data
     environment:
       - PORT=3000
       - DATA_DIR=/data
-

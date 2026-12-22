@@ -80,7 +80,7 @@ const ILLUSTRATIONS = {
     </g>
     <line x1="115" y1="136" x2="136" y2="136" class="svg-body-stroke" stroke-width="4" stroke-linecap="round"/>
     <line x1="60" y1="108" x2="178" y2="108" class="svg-guide" stroke-dasharray="4 4" stroke-width="1.2"/>
-    <text x="16" y="24" class="svg-tag">GOBLET SQUAT (AMAN ACL)</text>
+    <text x="16" y="24" class="svg-tag">GOBLET SQUAT (0–60°)</text>
     <text x="16" y="152" class="svg-sub">Setengah jongkok · Lutut sejajar jari kaki</text>
   ${WRAP_END}`,
 
