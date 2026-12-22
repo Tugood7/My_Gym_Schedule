@@ -23,6 +23,7 @@ const STORAGE_KEY = 'gym_acl_tracker_v1';
 
 const DEFAULT_STATE = () => ({
   activeWeek: detectWeekFromDate() || 1,
+  longRunDay: 6, // 6 = Sabtu, 0 = Minggu
   theme: 'dark',
   // workoutChecks: { "w1_d1": { mon_rdl: { done: true, sets: [true, true, true] } } }
   workoutChecks: {},
@@ -209,7 +210,7 @@ function setItemCheck(week, day, itemId, done, sets) {
 }
 
 function getDayCompletion(week, day) {
-  const workout = getDayWorkout(week, day);
+  const workout = getDayWorkout(week, day, state.longRunDay);
   const required = [];
   const chosenOpt = state.selectedOption[getDayKey(week, day)] || 'A';
 
@@ -228,11 +229,13 @@ function getDayCompletion(week, day) {
 }
 
 function syncDayAttendance(week, day) {
-  if (day === 0) return; // Tabel 6 tracks Sen–Sab
+  const lrDay = Number(state.longRunDay) === 0 ? 0 : 6;
+  const targetSlot = day === lrDay ? 6 : day;
+  if (targetSlot === 0) return; // Tabel 6 tracks 6 main sessions: Sen–Jum + Long Run
   const comp = getDayCompletion(week, day);
   const wk = `w${week}`;
   if (!state.attendance[wk]) state.attendance[wk] = {};
-  state.attendance[wk][day] = comp.isComplete;
+  state.attendance[wk][targetSlot] = comp.isComplete;
 }
 
 function getWeekAttendanceCount(week) {
@@ -281,7 +284,8 @@ function renderTodayTab() {
   const week = state.activeWeek;
   const wInfo = getWeekInfo(week);
   const day = ui.selectedDay;
-  const workout = getDayWorkout(week, day);
+  const lrDay = Number(state.longRunDay) === 0 ? 0 : 6;
+  const workout = getDayWorkout(week, day, lrDay);
   const comp = getDayCompletion(week, day);
   const pct = comp.total ? Math.round((comp.done / comp.total) * 100) : 0;
   const knee = getKneeStatus(week);
@@ -293,13 +297,15 @@ function renderTodayTab() {
     const isToday = d === todayDayOfWeek;
     const isActive = d === day;
     const dComp = getDayCompletion(week, d);
-    const attDone = d !== 0 && state.attendance[`w${week}`]?.[d];
+    const attDone = (d >= 1 && d <= 5 && state.attendance[`w${week}`]?.[d])
+      || (d === lrDay && state.attendance[`w${week}`]?.[6]);
     const isDone = dComp.isComplete || attDone;
+    const dynLabel = d === 6 ? (lrDay === 6 ? 'Long' : 'Rest') : d === 0 ? (lrDay === 0 ? 'Long' : 'Tes') : meta.shortLabel;
     return `
-      <button type="button" class="day-chip ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}" data-day="${d}" aria-label="${meta.name}: ${meta.focus}">
+      <button type="button" class="day-chip ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}" data-day="${d}" aria-label="${meta.name}: ${dynLabel}">
         ${isDone ? '<span class="d-check" aria-hidden="true">✓</span>' : ''}
         <span class="d-short">${meta.short}</span>
-        <span class="d-label">${meta.shortLabel}</span>
+        <span class="d-label">${dynLabel}</span>
         ${isToday ? '<span class="d-dot" title="Hari ini"></span>' : ''}
       </button>`;
   }).join('');
@@ -441,6 +447,12 @@ function renderTodayTab() {
           <div class="hero-kicker">${esc(dayInfo.name)} · ${esc(workout.location)} · ${esc(workout.duration)}</div>
           <h1 class="hero-title">${esc(workout.title)}</h1>
         </div>
+        ${workout.isWeekendLongRunSlot ? `
+          <div class="longrun-switch" role="group" aria-label="Pilih hari Long Run">
+            <span class="lr-label">Long Run:</span>
+            <button type="button" class="lr-btn ${lrDay === 6 ? 'is-active' : ''}" data-lr-day="6">Sabtu</button>
+            <button type="button" class="lr-btn ${lrDay === 0 ? 'is-active' : ''}" data-lr-day="0">Minggu</button>
+          </div>` : ''}
       </div>
       <p class="hero-goal">${esc(workout.goal)}</p>
       <div class="hero-chips">
@@ -478,6 +490,18 @@ function renderTodayTab() {
     render();
   });
   document.getElementById('kneeToggleBtn')?.addEventListener('click', () => cycleKneeStatus(week));
+
+  mainEl.querySelectorAll('[data-lr-day]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = Number(btn.dataset.lrDay);
+      if (state.longRunDay !== next) {
+        state.longRunDay = next;
+        saveState();
+        showToast(`Jadwal Long Run dipindah ke ${next === 0 ? 'Minggu' : 'Sabtu'}`);
+        renderTodayTab();
+      }
+    });
+  });
 
   mainEl.querySelectorAll('[data-day]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -684,7 +708,7 @@ function renderCalendarTab() {
   const totalPct = Math.round((totalDone / 72) * 100);
 
   const visibleWeeks = ui.calMonth === 0 ? WEEKS : WEEKS.filter((w) => w.month === ui.calMonth);
-  const shortDay = { 1: 'Sen', 2: 'Sel', 3: 'Rab', 4: 'Kam', 5: 'Jum', 6: 'Sab' };
+  const shortDay = { 1: 'Sen', 2: 'Sel', 3: 'Rab', 4: 'Kam', 5: 'Jum', 6: 'Long' };
 
   mainEl.innerHTML = `
     <div class="page-header">
@@ -723,8 +747,8 @@ function renderCalendarTab() {
               <span class="pill ${badgeCls}">${esc(w.phase)}</span>
             </div>
             <div class="cal-lines">
-              <div><strong>Rabu:</strong> ${esc(w.wednesday.summary)}</div>
-              <div><strong>Sabtu:</strong> ${esc(w.saturday.summary)}</div>
+              <div><strong>Rabu (Norwegian):</strong> ${esc(w.wednesday.summary)}</div>
+              <div><strong>Long Run (Sab/Min):</strong> ${esc(w.saturday.summary)}</div>
               <div><strong>Minggu:</strong> ${esc(w.sunday.title)} ${w.sunday.type === '5k' ? `(${esc(w.sunday.target)})` : ''}</div>
             </div>
             <div class="att-row">

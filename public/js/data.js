@@ -27,7 +27,7 @@ export const HR_ZONES = [
     id: 'z2',
     name: 'Zona 2 (Santai / Bakar Lemak)',
     shortName: 'Zona 2',
-    days: 'Selasa, Jumat, Lari Santai Sabtu',
+    days: 'Selasa, Jumat, dan Long Run (Sabtu/Minggu)',
     hrRange: '115–135 bpm',
     rpe: '4–5 / 10',
     talkTest: 'Keringat deras, napas agak cepat, tapi masih sanggup bicara 1–2 kalimat utuh tanpa terengah. Jangan dipercepat agar energi penuh untuk Rabu.',
@@ -37,7 +37,7 @@ export const HR_ZONES = [
     id: 'tempo',
     name: 'Zona Tempo (Sedang–Cepat)',
     shortName: 'Tempo',
-    days: 'Akhir sesi lari Sabtu di Bulan 2 & 3',
+    days: 'Fase akhir Long Run di Bulan 2 & 3',
     hrRange: '145–160 bpm',
     rpe: '6,5–7,5 / 10',
     talkTest: 'Napas teratur namun dalam; hanya nyaman mengucapkan 1 kalimat pendek.',
@@ -45,9 +45,9 @@ export const HR_ZONES = [
   },
   {
     id: 'vo2',
-    name: 'Zona VO2max (Sangat Berat)',
+    name: 'Zona VO2max — Norwegian 4×4 (85–95% HRmax)',
     shortName: 'VO2max',
-    days: 'Fase cepat Interval Rabu',
+    days: 'Fase kerja 4 menit pada Norwegian 4×4 Rabu',
     hrRange: '171–180 bpm',
     rpe: '8,5–9 / 10',
     talkTest: 'Menit ke-2 hingga ke-4 napas terasa sangat berat dan hanya sanggup mengucapkan 2–3 patah kata.',
@@ -58,10 +58,10 @@ export const HR_ZONES = [
 export const DAY_META = [
   { day: 1, short: 'Sen', name: 'Senin', shortLabel: 'Kaki', focus: 'Latihan Kaki' },
   { day: 2, short: 'Sel', name: 'Selasa', shortLabel: 'Z2', focus: 'Kardio Santai' },
-  { day: 3, short: 'Rab', name: 'Rabu', shortLabel: 'VO2', focus: 'Interval' },
+  { day: 3, short: 'Rab', name: 'Rabu', shortLabel: '4×4', focus: 'Norwegian 4×4' },
   { day: 4, short: 'Kam', name: 'Kamis', shortLabel: 'Atas', focus: 'Tubuh Atas' },
   { day: 5, short: 'Jum', name: 'Jumat', shortLabel: 'K+Z2', focus: 'Penyeimbang' },
-  { day: 6, short: 'Sab', name: 'Sabtu', shortLabel: 'Lari', focus: 'Daya Tahan' },
+  { day: 6, short: 'Sab', name: 'Sabtu', shortLabel: 'Long', focus: 'Long Run' },
   { day: 0, short: 'Min', name: 'Minggu', shortLabel: 'Tes', focus: 'Cek Progres' },
 ];
 
@@ -80,15 +80,15 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '8× (1 mnt cepat 9,2–9,5 km/j + 2 mnt jalan)',
-      preset: { reps: 8, workSec: 60, restSec: 120, speedLabel: '9,2–9,5 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Cepat' },
-      note: 'Pemanasan 10 mnt (5 mnt jalan 5,5 km/j + 5 mnt joging 7,0 km/j) lalu pendinginan 10 mnt.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 8,8–9,2 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '8,8–9,2 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: '85–90% HRmax' },
+      note: 'Adaptasi Norwegian 4×4: target HR 162–172 bpm di menit ke-3–4. Pemanasan 10 mnt & pendinginan 10 mnt.',
     },
     saturday: {
-      summary: '35 mnt santai 7,2–7,5 km/j (boleh 5 mnt lari + 1 mnt jalan)',
+      summary: 'Long Run 45 mnt santai (7,0–7,4 km/j, Zona 2)',
       isRestDay: false,
       isTotalRest: false,
-      segments: [{ label: 'Lari Santai Zona 2', durationMin: 35, speed: '7,2–7,5 km/j', note: 'Boleh diselingi 5 mnt lari + 1 mnt jalan' }],
+      segments: [{ label: 'Long Run Santai Zona 2', durationMin: 45, speed: '7,0–7,4 km/j', note: 'Boleh selingi jalan 1 mnt tiap 10 mnt' }],
     },
     sunday: { type: '10min', title: 'Tes Napas 10 Menit (7,0 km/j)', target: 'Catat HR mnt ke-10 & HRR 1 mnt' },
   },
@@ -103,15 +103,15 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '8× (1 mnt cepat 9,4–9,6 km/j + 2 mnt jalan)',
-      preset: { reps: 8, workSec: 60, restSec: 120, speedLabel: '9,4–9,6 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Cepat' },
-      note: 'Jaga teknik lari stabil dan fokus pernapasan dalam pada jeda jalan 2 menit.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,0–9,4 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,0–9,4 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: '85–92% HRmax' },
+      note: 'Jaga ritme stabil di tiap blok 4 menit; atur napas dalam pada pemulihan aktif 3 menit.',
     },
     saturday: {
-      summary: '35 mnt santai 7,4–7,6 km/j (usahakan tanpa jeda jalan)',
+      summary: 'Long Run 50 mnt santai (7,2–7,5 km/j, Zona 2)',
       isRestDay: false,
       isTotalRest: false,
-      segments: [{ label: 'Lari Santai Kontinu', durationMin: 35, speed: '7,4–7,6 km/j', note: 'Usahakan tanpa jeda jalan' }],
+      segments: [{ label: 'Long Run Santai Zona 2', durationMin: 50, speed: '7,2–7,5 km/j', note: 'Usahakan kontinu tanpa jeda jalan' }],
     },
     sunday: { type: '10min', title: 'Tes Napas 10 Menit (7,0 km/j)', target: 'HR lebih rendah / HRR lebih tinggi dari Mgg 1' },
   },
@@ -126,15 +126,15 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '8× (1 mnt cepat 9,5–9,8 km/j + 2 mnt jalan)',
-      preset: { reps: 8, workSec: 60, restSec: 120, speedLabel: '9,5–9,8 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Cepat' },
-      note: 'Minggu terakhir fase Fondasi sebelum Deload 1.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,2–9,6 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,2–9,6 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Minggu terakhir fase Fondasi sebelum Deload 1. Target 85–95% HRmax di 2 menit terakhir.',
     },
     saturday: {
-      summary: '40 mnt santai 7,5–7,8 km/j stabil',
+      summary: 'Long Run 55 mnt santai (7,3–7,6 km/j, Zona 2)',
       isRestDay: false,
       isTotalRest: false,
-      segments: [{ label: 'Lari Santai Stabil', durationMin: 40, speed: '7,5–7,8 km/j', note: 'Pace stabil, napas Zona 2' }],
+      segments: [{ label: 'Long Run Stabil Zona 2', durationMin: 55, speed: '7,3–7,6 km/j', note: 'Pace santai & stabil, fokus waktu berlari' }],
     },
     sunday: { type: '10min', title: 'Tes Napas 10 Menit (7,0 km/j)', target: 'Cek kesiapan menuju Tes 5 KM #1 minggu depan' },
   },
@@ -149,15 +149,15 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '5× (1 mnt cepat 9,5 km/j + 2 mnt jalan) — ringan',
-      preset: { reps: 5, workSec: 60, restSec: 120, speedLabel: '9,5 km/j', restSpeedLabel: '4,8–5,0 km/j', intensityLabel: 'Moderat' },
-      note: 'Minggu Deload: jaga kesegaran sendi dan kaki menjelang Tes 5 KM #1.',
+      summary: 'Norwegian 3×4 (Deload): 3× (4 mnt @ 9,2 km/j + 3 mnt recovery)',
+      preset: { reps: 3, workSec: 240, restSec: 180, speedLabel: '9,2 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Deload' },
+      note: 'Minggu Deload: volume dikurangi menjadi 3 ronde agar kaki segar menjelang Tes 5 KM #1.',
     },
     saturday: {
-      summary: 'LIBUR LARI (jalan santai 15 mnt saja)',
+      summary: 'LIBUR LONG RUN (jalan santai 15 mnt saja — persiapan Tes 5 KM #1)',
       isRestDay: true,
       isTotalRest: false,
-      segments: [{ label: 'Jalan Santai Pemulihan', durationMin: 15, speed: 'Santai', note: 'JANGAN berlari agar kaki 100% segar untuk Tes 5 KM besok' }],
+      segments: [{ label: 'Jalan Santai Pemulihan', durationMin: 15, speed: 'Santai', note: 'JANGAN berlari agar kaki 100% segar untuk Tes 5 KM' }],
     },
     sunday: { type: '5k', title: 'TES 5 KM #1 (31 Jan)', target: '33:00–34:30' },
   },
@@ -172,15 +172,15 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '4× (3 mnt keras 9,5–9,8 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 180, restSec: 180, speedLabel: '9,5–9,8 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'Keras' },
-      note: 'Naik ke interval 3 menit. Fokus kontrol napas di menit ke-2 hingga ke-3.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,4–9,8 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,4–9,8 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Masuk fase Akselerasi dengan Norwegian 4×4 penuh. Jaga konsistensi kecepatan antar ronde.',
     },
     saturday: {
-      summary: '40 mnt santai 7,6–8,0 km/j',
+      summary: 'Long Run 55 mnt santai (7,5–7,8 km/j, Zona 2)',
       isRestDay: false,
       isTotalRest: false,
-      segments: [{ label: 'Lari Santai Zona 2', durationMin: 40, speed: '7,6–8,0 km/j', note: 'Tetap nyaman, simpan tenaga' }],
+      segments: [{ label: 'Long Run Santai Zona 2', durationMin: 55, speed: '7,5–7,8 km/j', note: 'Tetap nyaman, simpan tenaga' }],
     },
     sunday: { type: '10min', title: 'Tes Napas 10 Menit (7,0 km/j)', target: 'Pantau HR & HRR setelah naik beban' },
   },
@@ -195,16 +195,16 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '4× (3 mnt keras 9,7–10,0 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 180, restSec: 180, speedLabel: '9,7–10,0 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'Keras' },
-      note: 'Target detak jantung mendekati Zona VO2max (171–180 bpm) di menit ke-2–3.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,6–10,0 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,6–10,0 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Target detak jantung 85–95% HRmax (171–180 bpm) di menit ke-2 hingga ke-4.',
     },
     saturday: {
-      summary: '45 mnt: 35 mnt santai + 10 mnt cepat (8,2–8,5 km/j)',
+      summary: 'Long Run 60 mnt: 50 mnt santai + 10 mnt tempo (8,2–8,5 km/j)',
       isRestDay: false,
       isTotalRest: false,
       segments: [
-        { label: 'Lari Santai Zona 2', durationMin: 35, speed: '7,6–8,0 km/j', note: 'Stabil dan rileks' },
+        { label: 'Long Run Zona 2', durationMin: 50, speed: '7,6–8,0 km/j', note: 'Stabil dan rileks' },
         { label: 'Tempo Akhir', durationMin: 10, speed: '8,2–8,5 km/j', note: 'Zona Tempo (145–160 bpm)' },
       ],
     },
@@ -215,22 +215,22 @@ export const WEEKS = [
     month: 2,
     dateRange: '15–21 Feb',
     sundayDate: '21 Feb',
-    phase: 'Norwegian 4×4',
+    phase: 'Akselerasi',
     gymRule: '3 set beban baru (10–12 rep)',
     isDeload: false,
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '4× (4 mnt keras 9,5–10,0 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,5–10,0 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'VO2max' },
-      note: 'Protokol emas Norwegian 4×4 dimulai! Jaga langkah lurus dan stabil.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,8–10,1 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,8–10,1 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Progres kecepatan Norwegian 4×4 mendekati 10 km/j. Jaga langkah lurus dan stabil.',
     },
     saturday: {
-      summary: '45 mnt: 35 mnt santai + 10 mnt cepat (8,4–8,6 km/j)',
+      summary: 'Long Run 65 mnt: 55 mnt santai + 10 mnt tempo (8,4–8,6 km/j)',
       isRestDay: false,
       isTotalRest: false,
       segments: [
-        { label: 'Lari Santai Zona 2', durationMin: 35, speed: '7,6–8,0 km/j', note: 'Jaga irama kaki' },
+        { label: 'Long Run Zona 2', durationMin: 55, speed: '7,6–8,0 km/j', note: 'Jaga irama kaki & hidrasi' },
         { label: 'Tempo Akhir', durationMin: 10, speed: '8,4–8,6 km/j', note: 'Napas dalam & terkontrol' },
       ],
     },
@@ -247,12 +247,12 @@ export const WEEKS = [
     isTaper: false,
     isPeak: false,
     wednesday: {
-      summary: '3× (3 mnt moderat 9,5 km/j + 3 mnt jalan)',
-      preset: { reps: 3, workSec: 180, restSec: 180, speedLabel: '9,5 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'Moderat' },
-      note: 'Sesi pengurang beban agar otot & lutut segar penuh untuk Tes 5 KM #2.',
+      summary: 'Norwegian 3×4 (Deload): 3× (4 mnt @ 9,6 km/j + 3 mnt recovery)',
+      preset: { reps: 3, workSec: 240, restSec: 180, speedLabel: '9,6 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Deload' },
+      note: 'Sesi pengurang volume (3 ronde) agar kaki segar penuh untuk Tes 5 KM #2.',
     },
     saturday: {
-      summary: 'LIBUR LARI (jalan santai 15 mnt saja)',
+      summary: 'LIBUR LONG RUN (jalan santai 15 mnt saja — persiapan Tes 5 KM #2)',
       isRestDay: true,
       isTotalRest: false,
       segments: [{ label: 'Jalan Santai Pemulihan', durationMin: 15, speed: 'Santai', note: 'JANGAN berlari — siapkan kaki untuk Tes 5 KM #2' }],
@@ -270,16 +270,16 @@ export const WEEKS = [
     isTaper: false,
     isPeak: true,
     wednesday: {
-      summary: '4× (4 mnt keras 9,8–10,2 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,8–10,2 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'VO2max' },
-      note: 'Fase Puncak! Jika lutut terasa berat, gunakan opsi incline 3–4% atau sepeda statis.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 9,8–10,2 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '9,8–10,2 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Fase Puncak! Jika kaki terasa berat, gunakan opsi incline 3–4% atau sepeda statis.',
     },
     saturday: {
-      summary: '45 mnt: 25 mnt santai + 15 mnt cepat (9,0–9,4 km/j) + 5 mnt pelan',
+      summary: 'Long Run 65 mnt: 45 mnt santai + 15 mnt tempo (9,0–9,4 km/j) + 5 mnt pelan',
       isRestDay: false,
       isTotalRest: false,
       segments: [
-        { label: 'Lari Santai', durationMin: 25, speed: '7,8–8,2 km/j', note: 'Bangun ritme' },
+        { label: 'Long Run Santai', durationMin: 45, speed: '7,6–8,0 km/j', note: 'Bangun ritme stabil' },
         { label: 'Tempo Cepat', durationMin: 15, speed: '9,0–9,4 km/j', note: 'Zona Tempo 145–160 bpm' },
         { label: 'Pendinginan Lari Pelan', durationMin: 5, speed: '7,0 km/j', note: 'Turunkan detak jantung' },
       ],
@@ -297,16 +297,16 @@ export const WEEKS = [
     isTaper: false,
     isPeak: true,
     wednesday: {
-      summary: '4× (4 mnt keras 10,0–10,4 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '10,0–10,4 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'VO2max' },
-      note: 'Tembus 10+ km/j di menit-menit kerja. Tetap utamakan keamanan lutut kiri.',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 10,0–10,4 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '10,0–10,4 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Tembus 10+ km/j di blok kerja 4 menit. Fokus postur dan pernapasan dalam.',
     },
     saturday: {
-      summary: '45 mnt: 25 mnt santai + 15 mnt cepat (9,2–9,6 km/j) + 5 mnt pelan',
+      summary: 'Long Run 70 mnt: 50 mnt santai + 15 mnt tempo (9,2–9,6 km/j) + 5 mnt pelan',
       isRestDay: false,
       isTotalRest: false,
       segments: [
-        { label: 'Lari Santai', durationMin: 25, speed: '7,8–8,2 km/j', note: 'Rileks & stabil' },
+        { label: 'Long Run Santai', durationMin: 50, speed: '7,6–8,0 km/j', note: 'Rileks & stabil' },
         { label: 'Tempo Cepat', durationMin: 15, speed: '9,2–9,6 km/j', note: 'Fokus postur tegap' },
         { label: 'Pendinginan Lari Pelan', durationMin: 5, speed: '7,0 km/j', note: 'Turunkan HR perlahan' },
       ],
@@ -324,16 +324,16 @@ export const WEEKS = [
     isTaper: false,
     isPeak: true,
     wednesday: {
-      summary: '4× (4 mnt keras 10,2–10,6 km/j + 3 mnt jalan pelan)',
-      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '10,2–10,6 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'VO2max' },
-      note: 'Minggu interval terkeras dari seluruh program 12 minggu!',
+      summary: 'Norwegian 4×4: 4× (4 mnt @ 10,2–10,6 km/j + 3 mnt recovery)',
+      preset: { reps: 4, workSec: 240, restSec: 180, speedLabel: '10,2–10,6 km/j', restSpeedLabel: '4,8–5,5 km/j', intensityLabel: 'VO2max' },
+      note: 'Minggu Norwegian 4×4 dan Long Run terpanjang dari seluruh program 12 minggu!',
     },
     saturday: {
-      summary: '45 mnt: 25 mnt santai + 15 mnt cepat (9,4–9,8 km/j) + 5 mnt pelan',
+      summary: 'Long Run 75 mnt: 55 mnt santai + 15 mnt tempo (9,4–9,8 km/j) + 5 mnt pelan',
       isRestDay: false,
       isTotalRest: false,
       segments: [
-        { label: 'Lari Santai', durationMin: 25, speed: '8,0–8,4 km/j', note: 'Pemanasan panjang' },
+        { label: 'Long Run Santai', durationMin: 55, speed: '7,8–8,2 km/j', note: 'Jaga hidrasi selama lari panjang' },
         { label: 'Tempo Cepat', durationMin: 15, speed: '9,4–9,8 km/j', note: 'Simulasi pace Tes Final 5 KM' },
         { label: 'Pendinginan Lari Pelan', durationMin: 5, speed: '7,0 km/j', note: 'Siapkan pemulihan Taper' },
       ],
@@ -351,12 +351,12 @@ export const WEEKS = [
     isTaper: true,
     isPeak: false,
     wednesday: {
-      summary: '3× (2 mnt cepat 10,0 km/j + 3 mnt jalan) — jaga ritme',
-      preset: { reps: 3, workSec: 120, restSec: 180, speedLabel: '10,0 km/j', restSpeedLabel: '4,5–5,0 km/j', intensityLabel: 'Ritme' },
-      note: 'Cukup jaga ketajaman ritme tanpa membuat kaki lelah.',
+      summary: 'Norwegian 2×4 (Taper): 2× (4 mnt @ 10,0 km/j + 3 mnt recovery)',
+      preset: { reps: 2, workSec: 240, restSec: 180, speedLabel: '10,0 km/j', restSpeedLabel: '4,8–5,2 km/j', intensityLabel: 'Taper' },
+      note: 'Cukup 2 ronde untuk menjaga ketajaman VO2max tanpa membuat kaki lelah.',
     },
     saturday: {
-      summary: 'LIBUR TOTAL (siapkan energi penuh)',
+      summary: 'LIBUR TOTAL (siapkan energi penuh untuk Tes Final 5 KM)',
       isRestDay: true,
       isTotalRest: true,
       segments: [{ label: 'Istirahat Total', durationMin: 0, speed: '0 km/j', note: 'Tidur cukup, hidrasi 2,5–3 L, simpan energi 100% untuk Tes Final 5 KM!' }],
@@ -485,7 +485,8 @@ export function extractYoutubeId(input) {
   return null;
 }
 
-export function getDayWorkout(weekNum, dayOfWeek) {
+export function getDayWorkout(weekNum, dayOfWeek, longRunDay = 6) {
+  const lrDay = Number(longRunDay) === 0 ? 0 : 6;
   const w = getWeekInfo(weekNum);
   const coreSets = w.isDeload || w.isTaper ? 2 : 3;
   const repLabel = w.isPeak ? '8–10 repetisi (beban berat)' : '10–12 repetisi';
@@ -768,12 +769,12 @@ export function getDayWorkout(weekNum, dayOfWeek) {
     return {
       day: 3,
       week: w.week,
-      title: 'Latihan Napas / Interval VO2max',
-      shortTitle: 'Interval VO2max',
+      title: `VO2max — Norwegian ${p.reps}×4 Method`,
+      shortTitle: `Norwegian ${p.reps}×4`,
       location: 'Treadmill / Sepeda',
-      duration: '45–50 Menit',
+      duration: `${Math.round((p.reps * (p.workSec + p.restSec)) / 60) + 20} Menit`,
       zone: HR_ZONES[2],
-      goal: 'Sesi terpenting untuk memaksa jantung bekerja di kapasitas maksimal sehingga VO2max dan kecepatan lari melonjak.',
+      goal: `Protokol Norwegian 4×4 (${p.reps}× 4 menit kerja di 85–95% HRmax + 3 menit pemulihan aktif) untuk mendongkrak VO2max secara optimal.`,
       banner: {
         type: w.isDeload || w.isTaper ? 'amber' : 'rose',
         text: `Menu Minggu ${w.week} (${w.phase}): ${w.wednesday.summary}`,
@@ -823,13 +824,13 @@ export function getDayWorkout(weekNum, dayOfWeek) {
               videoKey: 'vo2_interval',
               youtubeQuery: 'Norwegian 4x4 interval training treadmill VO2max guide',
               youtubeShortsQuery: 'Norwegian 4x4 VO2max treadmill shorts',
-              name: `Interval VO2max — ${p.reps} Ronde`,
-              dosage: `${p.reps}× (${workMin} mnt ${p.speedLabel} + ${restMin} mnt jalan)`,
+              name: `Norwegian ${p.reps}×4 — 4 Mnt Kerja + 3 Mnt Recovery`,
+              dosage: `${p.reps}× (${workMin} mnt ${p.speedLabel} + ${restMin} mnt recovery aktif)`,
               sets: p.reps,
               setLabelPrefix: 'Ronde',
               restSeconds: 0,
               intervalPreset: p,
-              timerLabel: 'Mulai Timer Interval',
+              timerLabel: 'Mulai Timer Norwegian 4×4',
               svgId: 'running-interval',
               muscles: ['Jantung (VO2max)', 'Paru-paru', 'Otot Kaki'],
               summary: w.wednesday.note,
@@ -1274,11 +1275,70 @@ export function getDayWorkout(weekNum, dayOfWeek) {
 
   if (dayOfWeek === 6) {
     // SABTU
+    if (lrDay === 0) {
+      // User chose Long Run on Sunday -> Saturday is active rest / prep
+      const is5kWeekend = w.sunday.type === '5k';
+      return {
+        day: 6,
+        week: w.week,
+        isWeekendLongRunSlot: true,
+        title: is5kWeekend ? 'Istirahat Total — Persiapan Tes 5 KM' : 'Istirahat Aktif / Persiapan Long Run',
+        shortTitle: is5kWeekend ? 'Istirahat' : 'Rest Aktif',
+        location: 'Bebas',
+        duration: is5kWeekend ? 'Istirahat Penuh' : '15–20 Menit',
+        zone: null,
+        goal: is5kWeekend
+          ? 'Simpan energi penuh untuk Tes 5 KM besok pagi.'
+          : 'Long Run minggu ini dijadwalkan di hari Minggu — hari ini cukup istirahat aktif agar kaki segar.',
+        banner: {
+          type: 'sky',
+          text: is5kWeekend
+            ? 'Akhir bulan: jaga hidrasi dan tidur cukup untuk Tes 5 KM besok.'
+            : 'Long Run dipilih di hari Minggu. Anda bisa memindahkannya kembali ke Sabtu lewat tombol di atas.',
+        },
+        sections: [
+          {
+            id: 'main',
+            title: is5kWeekend ? 'Pemulihan Penuh' : 'Aktivitas Ringan',
+            duration: is5kWeekend ? 'Sehari Penuh' : '15–20 Menit',
+            items: [
+              {
+                id: 'sat_prep_rest',
+                videoKey: 'easy_walk',
+                youtubeQuery: 'proper walking posture cadence warmup',
+                youtubeShortsQuery: 'brisk walking posture shorts',
+                name: is5kWeekend ? 'Istirahat Total, Hidrasi & Tidur Cukup' : 'Jalan Santai & Peregangan Ringan',
+                dosage: is5kWeekend ? 'Minum 2,5–3 L air + tidur 7–8 jam' : '15–20 mnt santai (opsional)',
+                sets: 1,
+                restSeconds: 0,
+                holdSeconds: is5kWeekend ? 0 : 900,
+                timerLabel: is5kWeekend ? null : 'Timer 15 Mnt',
+                optional: !is5kWeekend,
+                svgId: 'rest-walk',
+                muscles: ['Pemulihan'],
+                summary: is5kWeekend
+                  ? 'Persiapkan perlengkapan lari dan tidur lebih awal.'
+                  : 'Boleh istirahat penuh atau jalan santai + peregangan ringan.',
+                howTo: [
+                  'Jalan santai 15–20 menit di permukaan datar bila ingin tetap bergerak.',
+                  'Lanjutkan peregangan betis & paha singkat, lalu minum air cukup.',
+                  'Tidur 7–8 jam untuk persiapan Long Run besok pagi.',
+                ],
+                aclNote: 'Simpan tenaga agar Long Run besok terasa nyaman.',
+                trackWeight: false,
+              },
+            ],
+          },
+        ],
+      };
+    }
+
     if (w.saturday.isRestDay) {
       return {
         day: 6,
         week: w.week,
-        title: w.saturday.isTotalRest ? 'Libur Total — Persiapan Tes Final 5 KM' : 'Libur Lari — Jalan Santai Pemulihan',
+        isWeekendLongRunSlot: true,
+        title: w.saturday.isTotalRest ? 'Libur Total — Persiapan Tes Final 5 KM' : 'Libur Long Run — Jalan Santai Pemulihan',
         shortTitle: w.saturday.isTotalRest ? 'Libur Total' : 'Jalan Santai',
         location: 'Bebas',
         duration: w.saturday.isTotalRest ? 'Istirahat Penuh' : 'Maks 15 Menit',
@@ -1336,15 +1396,16 @@ export function getDayWorkout(weekNum, dayOfWeek) {
     return {
       day: 6,
       week: w.week,
-      title: 'Lari Santai / Daya Tahan',
-      shortTitle: 'Lari Daya Tahan',
+      isWeekendLongRunSlot: true,
+      title: 'Long Run — Daya Tahan Aerobik',
+      shortTitle: 'Long Run',
       location: 'Road Pagi / Treadmill Siang',
       duration: `${totalRunMin + 10} Menit`,
       zone: w.saturday.segments.length > 1 ? HR_ZONES[1] : HR_ZONES[0],
-      goal: 'Membiasakan otot kaki, tendon, dan paru-paru berlari secara berkelanjutan dengan nyaman.',
+      goal: 'Membangun daya tahan jantung, pembuluh kapiler, dan efisiensi lari lewat durasi panjang yang santai & terkontrol.',
       banner: {
         type: 'sky',
-        text: 'Aturan cuaca: Untuk lari road (jalan raya), geser ke pagi 06.00–07.30 WIB agar bebas panas terik siang. Jika jam 11.00–14.00 WIB, lari di treadmill ber-AC.',
+        text: 'Aturan cuaca: Untuk Long Run road (jalan raya), mulai pagi 06.00–07.30 WIB agar bebas panas terik. Jika siang (11.00–14.00 WIB), lakukan di treadmill ber-AC.',
       },
       sections: [
         {
@@ -1367,7 +1428,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
               muscles: ['Sendi Lutut', 'Betis', 'Jantung'],
               summary: 'Jalan cepat 5 menit sebelum mulai berlari.',
               howTo: [
-                'Berjalan cepat selama 5 menit sebelum menekan tombol/memulai lari.',
+                'Berjalan cepat selama 5 menit sebelum mulai berlari.',
                 'Fokus pada permukaan jalan yang rata dan lurus.',
               ],
               aclNote: 'Hindari jalan berlubang, miring, atau belokan tajam.',
@@ -1377,15 +1438,15 @@ export function getDayWorkout(weekNum, dayOfWeek) {
         },
         {
           id: 'main',
-          title: 'Latihan Inti Lari',
+          title: 'Sesi Utama Long Run',
           duration: `${totalRunMin} Menit`,
           items: [
             {
               id: 'sat_run',
-              videoKey: 'easy_running',
-              youtubeQuery: 'proper running form knee friendly easy zone 2 run',
-              youtubeShortsQuery: 'knee friendly running form shorts',
-              name: `Lari Minggu ${w.week}`,
+              videoKey: 'long_run',
+              youtubeQuery: 'zone 2 long run proper pacing and form tips',
+              youtubeShortsQuery: 'zone 2 long run pacing tips shorts',
+              name: `Long Run Minggu ${w.week} (${totalRunMin} Menit)`,
               dosage: w.saturday.summary,
               sets: w.saturday.segments.length,
               setLabelPrefix: 'Bagian',
@@ -1394,13 +1455,13 @@ export function getDayWorkout(weekNum, dayOfWeek) {
               timerLabel: `Timer ${totalRunMin} Mnt`,
               svgId: 'running-easy',
               segments: w.saturday.segments,
-              muscles: ['Daya Tahan Jantung', 'Kaki', 'Tendon'],
+              muscles: ['Daya Tahan Aerobik', 'Kaki', 'Tendon'],
               summary: w.saturday.segments.map((s) => `${s.durationMin} mnt ${s.label} (${s.speed})`).join(' + '),
               howTo: [
                 ...w.saturday.segments.map((s, idx) => `Bagian ${idx + 1}: ${s.durationMin} mnt ${s.label} — ${s.speed}. ${s.note}.`),
-                'Pastikan langkah lari lurus di permukaan rata dan tidak memutar lutut tiba-tiba.',
+                'Jaga pace santai agar tidak menguras tenaga untuk sesi Norwegian 4×4 minggu berikutnya.',
               ],
-              aclNote: 'Jika muncul nyeri lutut ≥ 3/10 (Lampu Kuning), segera pindah ke sepeda statis.',
+              aclNote: 'Jika muncul nyeri ≥ 3/10, turunkan kecepatan atau pindah ke sepeda statis.',
               trackWeight: false,
             },
           ],
@@ -1439,9 +1500,141 @@ export function getDayWorkout(weekNum, dayOfWeek) {
 
   // MINGGU (0)
   const is5k = w.sunday.type === '5k';
+  if (lrDay === 0 && !is5k) {
+    // User chose Long Run on Sunday (regular week)
+    const totalRunMin = w.saturday.segments.reduce((acc, s) => acc + s.durationMin, 0);
+    return {
+      day: 0,
+      week: w.week,
+      isWeekendLongRunSlot: true,
+      title: 'Long Run Minggu & Cek Pagi',
+      shortTitle: 'Long Run',
+      location: 'Road Pagi / Treadmill Siang',
+      duration: `${totalRunMin + 20} Menit`,
+      zone: w.saturday.segments.length > 1 ? HR_ZONES[1] : HR_ZONES[0],
+      goal: 'Menjalankan Long Run akhir pekan sekaligus memantau progres mingguan Anda di pagi hari.',
+      banner: {
+        type: 'sky',
+        text: 'Aturan cuaca: Untuk Long Run road (jalan raya), mulai pagi 06.00–07.30 WIB. Isi angka cek pagi di tab "Progres".',
+      },
+      sundayTestType: w.sunday.type,
+      sections: [
+        {
+          id: 'warmup',
+          title: 'Cek Wajib Pagi (Sebelum Sarapan)',
+          duration: '10 Menit',
+          items: [
+            {
+              id: 'sun_morning',
+              videoKey: 'single_leg_balance',
+              youtubeQuery: 'single leg balance test knee stability',
+              youtubeShortsQuery: 'single leg balance test shorts',
+              name: '4 Cek Wajib Minggu Pagi',
+              dosage: 'Berat · Pinggang · Nadi Bangun · 1 Kaki Kiri',
+              sets: 4,
+              setLabelPrefix: 'Cek',
+              restSeconds: 0,
+              svgId: 'single-leg-balance',
+              muscles: ['Monitoring Progres', 'Keseimbangan'],
+              summary: 'Timbang badan, ukur pinggang sejajar pusar, catat Resting HR, dan tes 1 kaki kiri (target 60 dtk).',
+              howTo: [
+                '1. Berat Badan: timbang segera setelah bangun & buang air kecil.',
+                '2. Lingkar Pinggang: ukur sejajar pusar dalam posisi rileks (tidak menahan napas).',
+                '3. Detak Jantung Bangun Tidur: catat saat masih berbaring tenang di kasur.',
+                '4. Tes Keseimbangan Lutut Kiri: nyalakan stopwatch di tab Progres (target ≥ 60 dtk).',
+              ],
+              aclNote: 'Bila lutut bengkak/hangat/goyang, catat Lampu Merah (M) dan tunda Long Run.',
+              trackWeight: false,
+            },
+          ],
+        },
+        {
+          id: 'main',
+          title: `Sesi Utama Long Run (${totalRunMin} Menit)`,
+          duration: `${totalRunMin + 5} Menit`,
+          items: [
+            {
+              id: 'sat_warm',
+              videoKey: 'easy_walk',
+              youtubeQuery: 'proper walking posture cadence warmup',
+              youtubeShortsQuery: 'brisk walking posture shorts',
+              name: 'Jalan Cepat Pemanasan',
+              dosage: '5 mnt jalan cepat',
+              sets: 1,
+              restSeconds: 0,
+              holdSeconds: 300,
+              timerLabel: 'Timer 5 Mnt',
+              svgId: 'rest-walk',
+              muscles: ['Sendi Lutut', 'Betis', 'Jantung'],
+              summary: 'Jalan cepat 5 menit sebelum mulai Long Run.',
+              howTo: [
+                'Berjalan cepat selama 5 menit sebelum mulai berlari.',
+                'Pastikan hidrasi cukup sebelum lari durasi panjang.',
+              ],
+              aclNote: 'Hindari jalan berlubang, miring, atau belokan tajam.',
+              trackWeight: false,
+            },
+            {
+              id: 'sat_run',
+              videoKey: 'long_run',
+              youtubeQuery: 'zone 2 long run proper pacing and form tips',
+              youtubeShortsQuery: 'zone 2 long run pacing tips shorts',
+              name: `Long Run Minggu ${w.week} (${totalRunMin} Menit)`,
+              dosage: w.saturday.summary,
+              sets: w.saturday.segments.length,
+              setLabelPrefix: 'Bagian',
+              restSeconds: 0,
+              holdSeconds: totalRunMin * 60,
+              timerLabel: `Timer ${totalRunMin} Mnt`,
+              svgId: 'running-easy',
+              segments: w.saturday.segments,
+              muscles: ['Daya Tahan Aerobik', 'Kaki', 'Tendon'],
+              summary: w.saturday.segments.map((s) => `${s.durationMin} mnt ${s.label} (${s.speed})`).join(' + '),
+              howTo: [
+                ...w.saturday.segments.map((s, idx) => `Bagian ${idx + 1}: ${s.durationMin} mnt ${s.label} — ${s.speed}. ${s.note}.`),
+                'Opsional: 10 menit pertama di 7,0 km/j bisa sekalian dipakai memantau HR.',
+              ],
+              aclNote: 'Jika muncul nyeri ≥ 3/10, turunkan kecepatan atau pindah ke sepeda statis.',
+              trackWeight: false,
+            },
+          ],
+        },
+        {
+          id: 'cooldown',
+          title: 'Pendinginan & Peregangan',
+          duration: '5 Menit',
+          items: [
+            {
+              id: 'sat_cool',
+              videoKey: 'stretch_lower',
+              youtubeQuery: 'post run calf quad hamstring stretch routine',
+              youtubeShortsQuery: 'post run leg stretches shorts',
+              name: 'Jalan Santai + Peregangan Betis & Paha',
+              dosage: '5 mnt jalan santai + stretch singkat',
+              sets: 1,
+              restSeconds: 0,
+              holdSeconds: 300,
+              timerLabel: 'Timer 5 Mnt',
+              svgId: 'stretching',
+              muscles: ['Betis', 'Paha', 'Pemulihan HR'],
+              summary: 'Jalan santai 5 menit lalu regangkan betis dan paha singkat.',
+              howTo: [
+                'Berjalan santai selama 5 menit setelah lari selesai.',
+                'Tutup dengan peregangan betis dan paha depan/belakang ringan.',
+              ],
+              aclNote: null,
+              trackWeight: false,
+            },
+          ],
+        },
+      ],
+    };
+  }
+
   return {
     day: 0,
     week: w.week,
+    isWeekendLongRunSlot: true,
     title: is5k ? `${w.sunday.title} & Cek Progres` : 'Cek Progres Mingguan & Tes Napas',
     shortTitle: is5k ? 'TES 5 KM' : 'Cek & Tes 10m',
     location: is5k ? 'Road Pagi / Treadmill' : 'Rumah + Treadmill',
@@ -1451,7 +1644,7 @@ export function getDayWorkout(weekNum, dayOfWeek) {
       ? `Pembuktian hasil bulan ke-${w.month}! Target waktu 5 km: ${w.sunday.target} menit.`
       : 'Memantau bukti nyata naiknya VO2max, turunnya lingkar pinggang, dan makin kokohnya lutut kiri.',
     banner: is5k
-      ? { type: 'rose', text: `HARI TES 5 KM! Target: ${w.sunday.target}. Pacing: stabil KM 1–3, naik di KM 4, habiskan sisa tenaga di KM 5.` }
+      ? { type: 'rose', text: `HARI TES 5 KM! Target: ${w.sunday.target}. Long Run diliburkan minggu ini. Pacing: stabil KM 1–3, naik di KM 4, gas di KM 5.` }
       : { type: 'emerald', text: 'Isi semua angka pagi & HRR langsung di tab "Progres" untuk melihat grafik kenaikan Anda.' },
     sundayTestType: w.sunday.type,
     sections: [

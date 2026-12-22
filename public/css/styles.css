@@ -603,6 +603,43 @@ html[data-theme="light"] .icon-moon { display: block; }
   background: currentColor;
 }
 
+/* Flexible Weekend Long Run Switch */
+.longrun-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+}
+
+.lr-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  padding: 0 6px 0 8px;
+  white-space: nowrap;
+}
+
+.lr-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.lr-btn:hover {
+  color: var(--text);
+}
+
+.lr-btn.is-active {
+  background: var(--emerald);
+  color: #fff;
+}
+
 /* Progress Bar */
 .progress-wrap {
   margin-top: 14px;
