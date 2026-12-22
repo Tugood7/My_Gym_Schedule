@@ -308,7 +308,9 @@ fn serve_static(
         .unwrap_or_default();
     let mime = mime_type(&ext);
     let file_name = target.file_name().and_then(|n| n.to_str()).unwrap_or("");
-    let cache = if ext == "html" || file_name == "sw.js" {
+    let cache = if matches!(ext.as_str(), "html" | "js" | "mjs" | "css" | "json")
+        || file_name == "sw.js"
+    {
         "no-cache"
     } else {
         "public, max-age=3600"

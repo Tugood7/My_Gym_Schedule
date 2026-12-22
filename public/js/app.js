@@ -15,9 +15,9 @@ import {
   getDayWorkout,
   getYoutubeSearchUrl,
   extractYoutubeId,
-} from './data.js';
-import { getExerciseSvg } from './illustrations.js';
-import { WorkoutTimer, formatTime } from './timers.js';
+} from './data.js?v=6';
+import { getExerciseSvg } from './illustrations.js?v=6';
+import { WorkoutTimer, formatTime } from './timers.js?v=6';
 
 const STORAGE_KEY = 'gym_acl_tracker_v1';
 
